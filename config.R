@@ -1,6 +1,6 @@
 # Change these settings before each refresh. Run from the project root.
 AS_CONFIG <- list(
-  analysis_date = as.Date("2026-10-19"),
+  analysis_date = as.Date("2026-11-25"),
   # NULL selects the newest workbook matching the documented report names.
   roster_file = NULL,
   details_file = NULL,
