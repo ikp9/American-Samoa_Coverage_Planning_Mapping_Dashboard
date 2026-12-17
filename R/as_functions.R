@@ -63,6 +63,13 @@ newest_matching_file <- function(directory, pattern, required = TRUE, exclude_pa
   files[[which.max(file.info(files)$mtime)]]
 }
 
+# Report roles may precede or follow the date (e.g. _ALLVAX_112526.xlsx or
+# _112526_ALLVAX.xlsx). Match a delimited role, not only a filename suffix.
+as_reminder_report_pattern <- function(role) {
+  stopifnot(role %in% c("Routine", "ALLVAX"))
+  paste0("(^RR.*|.*Reminder.*|.*Recall.*)[_ -]", role, "([_ -].*)?\\.xlsx$")
+}
+
 # Residence and routine membership are deliberately independent. ALLVAX never
 # contributes recommendation text or onreminder, even for an ALLVAX-only child.
 link_as_reminders <- function(routine, allvax = NULL) {

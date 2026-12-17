@@ -56,14 +56,14 @@ run_as_analysis <- function(project_dir=NULL,analysis_date=NULL,verbose=TRUE) {
   # Prefer explicitly labelled Routine reports. Legacy names remain supported,
   # but an ALLVAX workbook can never be auto-selected for routine membership.
   routine_file<-if(!is.null(config$reminder_file))pick(config$reminder_file,"") else {
-    candidate<-newest_matching_file(raw_dir,"(^RR.*|.*Reminder.*|.*Recall.*)_Routine\\.xlsx$",required=FALSE)
+    candidate<-newest_matching_file(raw_dir,as_reminder_report_pattern("Routine"),required=FALSE)
     if(is.na(candidate))newest_matching_file(raw_dir,"(^RR.*|.*Reminder.*|.*Recall.*)\\.xlsx$",
       exclude_pattern="ALLVAX") else candidate
   }
   if(grepl("ALLVAX",basename(routine_file),ignore.case=TRUE))
     stop("reminder_file must be the Routine report; use geography_reminder_file for ALLVAX.",call.=FALSE)
   geography_reminder_file<-if(!is.null(config$geography_reminder_file))pick(config$geography_reminder_file,"") else
-    newest_matching_file(raw_dir,"(^RR.*|.*Reminder.*|.*Recall.*)_ALLVAX\\.xlsx$",required=FALSE)
+    newest_matching_file(raw_dir,as_reminder_report_pattern("ALLVAX"),required=FALSE)
   files<-c(Roster=pick(config$roster_file,"(^Roster.*|.*Patient.?Roster.*)\\.xlsx$"),
     Details=pick(config$details_file,"(^Details?.*|.*Patient.?Details?.*Services.*)\\.xlsx$"),
     Reminder=routine_file)

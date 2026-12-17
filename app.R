@@ -38,6 +38,10 @@ source(functions_file, local = FALSE)
 source(here::here("config.R"), local = FALSE)
 source(prepare_data_file, local = FALSE)
 source(here::here("R", "seasonal_flu.R"), local = FALSE)
+# Bind module helpers to the app environment so shared map styles also resolve
+# when Shiny sources app.R into its own environment (rather than .GlobalEnv).
+source(here::here("R", "vpd_preparedness.R"), local = TRUE)
+vpd_context <- vpd_load_context(here::here("data", "vpd"))
 seasonal_flu <- load_as_seasonal_flu(
   here::here("data", "Analytic Code Output"),
   here::here("data", "Census_Flu_2026.xlsx"),
@@ -538,6 +542,8 @@ ui <- page_navbar(
     )
   ),
 
+  vpd_ui("vpd", age_choices, sort(unique(c(patient$island_atoll, vpd_context$census$island_atoll)))),
+
   nav_panel(
     "Data quality & methods",
     layout_columns(
@@ -575,6 +581,7 @@ ui <- page_navbar(
 # ==============================================================================
 
 server <- function(input, output, session) {
+  vpd_server("vpd", patient, vpd_context, age_ranges, age_labels, dashboard_dates)
   output$dashboard_data_as_of <- renderUI({
     if (identical(input$dashboard_page, "seasonal_flu")) {
       label <- if (is.null(seasonal_flu$error)) format(seasonal_flu$through, "%B %d, %Y") else "Unavailable"

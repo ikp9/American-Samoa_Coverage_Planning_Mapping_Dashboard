@@ -84,6 +84,25 @@ unavailable message without blocking the child pages.
 
 Run `Rscript tests/test_seasonal_flu.R` to check the seasonal calculations.
 
+## VPD Preparedness
+
+The **VPD Preparedness** page uses the existing 2–83 month child extract for
+DTaP/MMR age-appropriate coverage and vaccine-specific routine reminder/recall.
+Select an island, vaccine, age group, and Census context layer. The shared
+**Data as of** header uses the exported child `analysis_date`.
+
+Nine 2020 Census indicators cover population, density, children under 5,
+household size/crowding, vehicle access, poverty, and internet access. The map
+uses Census village boundaries and an optional, separately labeled SPC modeled
+population grid. Historical VPD cases are unavailable, and Census/SPC populations
+never replace eligible IIS children as coverage denominators. Fourteen of the
+77 boundaries lack detailed Census rows; unavailable values are not zeros.
+
+Download the aggregate village summary or a map ZIP with sources and local
+dependencies. See [VPD sources and definitions](docs/VPD_SOURCES.md) for source
+links, limitations, and refresh instructions. Run
+`Rscript tests/test_vpd_preparedness.R` to validate calculations and downloads.
+
 ## Project files
 
 | File or folder | Purpose |
@@ -115,8 +134,9 @@ For the October 19 reports, place both `RR_ALL_0-7_101926_Routine.xlsx` and
 - `geography_reminder_file` selects **ALLVAX** for City/residence. Its additional
   children can gain village data without increasing routine reminder counts.
   ALLVAX recommendations never enter vaccine planning or patient exports.
-- With NULL settings, the newest `*_Routine.xlsx` and `*_ALLVAX.xlsx` are selected
-  separately. Without a labelled Routine file, legacy RR/Reminder/Recall names
+- With NULL settings, the newest Routine and ALLVAX reports are selected
+  separately. The role may follow the date (`*_112526_ALLVAX.xlsx`) or precede it
+  (`*_ALLVAX_112526.xlsx`); matching is case-insensitive. Without a labelled Routine file, legacy RR/Reminder/Recall names
   still work; ALLVAX is excluded from routine selection. An explicitly configured
   `reminder_file` containing ALLVAX in its name is rejected.
 - ALLVAX City takes precedence. Missing City or absence from ALLVAX falls back
@@ -261,8 +281,9 @@ fewer doses. This prevents calling a catch-up-adjusted metric a literal 4:3:1:3:
 
 ## Dashboard and refresh
 
-The dashboard has five pages: Child Situation Overview, Child Vaccination Coverage,
-Vaccination planning, Community Profile (Child Data), and Data quality & methods.
+The dashboard has seven pages: Child Situation Overview, Child Vaccination Coverage,
+Seasonal Flu Coverage, Vaccination planning, Community Profile (Child Data),
+VPD Preparedness, and Data quality & methods.
 Every current and future page must display **Data as of [as of date]** at the top.
 The shared `page_navbar()` header provides this automatically, using the exported
 patient data's `analysis_date` rather than the current date or a changed config.

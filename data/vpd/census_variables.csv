@@ -1,0 +1,24 @@
+"table","label","variable","segment","column"
+"P1","Total","P0010001",9,6
+"PBG73","Total:","PBG0730001",16,209
+"PBG73","Income in 2019 Below poverty level:","PBG0730002",16,210
+"PCT2","Total:","PCT0020001",20,183
+"PCT2","Under 5 years","PCT0020003",20,185
+"PCT2","Under 5 years","PCT0020027",20,209
+"HBG1","Total:","HBG0010001",2,166
+"HBG1","5-person household","HBG0010006",2,171
+"HBG1","6-person household","HBG0010007",2,172
+"HBG1","7-or-more-person household","HBG0010008",2,173
+"HBG7","Total:","HBG0070001",2,227
+"HBG7","1.01 to 1.50 occupants per room","HBG0070005",2,231
+"HBG7","1.51 to 2.00 occupants per room","HBG0070006",2,232
+"HBG7","2.01 or more occupants per room","HBG0070007",2,233
+"HBG7","1.01 to 1.50 occupants per room","HBG0070011",2,237
+"HBG7","1.51 to 2.00 occupants per room","HBG0070012",2,238
+"HBG7","2.01 or more occupants per room","HBG0070013",2,239
+"HBG8","Total:","HBG0080001",2,240
+"HBG26","Total:","HBG0260001",3,146
+"HBG26","No vehicle available","HBG0260003",3,148
+"HBG26","No vehicle available","HBG0260010",3,155
+"HBG42","Total:","HBG0420001",4,6
+"HBG42","No Internet access","HBG0420013",4,18

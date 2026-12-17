@@ -52,3 +52,7 @@ rsconnect/
 !data/Census_Flu_2026.xlsx
 !data/seasonal_flu_settings.csv
 
+# Public VPD context is cached for offline use; source downloads are reproducible.
+data/vpd/raw/
+!data/vpd/*.csv
+

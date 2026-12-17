@@ -43,9 +43,11 @@ knitr::kable(data.frame(Report = names(result$input_files),
 ```
 
 The newest matching reports are selected when no paths are specified. Routine
-and ALLVAX reminder reports are selected separately: `*_Routine.xlsx` supplies
-routine reminder membership and recommendations; `*_ALLVAX.xlsx` supplies
-residence only. ALLVAX cannot be selected as the routine reminder input. Filenames
+and ALLVAX reminder reports are selected separately. The Routine report supplies
+routine reminder membership and recommendations; the ALLVAX report supplies
+residence only. Role labels may precede or follow the date in the filename
+(for example, `*_ALLVAX_112526.xlsx` or `*_112526_ALLVAX.xlsx`). ALLVAX cannot be
+selected as the routine reminder input. Filenames
 may start with `Roster`, `Details`/`Detail`, or `RR`; full report names containing
 Patient Roster, Patient Details with Services, Reminder, or Recall also work.
 

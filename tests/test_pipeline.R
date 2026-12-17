@@ -4,6 +4,7 @@ source("config.R")
 source("R/as_functions.R")
 source("R/as_schedule.R")
 source("R/run_analysis.R")
+source("R/prepare_data.R")
 fixture<-if(nzchar(Sys.getenv("AS_TEST_FIXTURE_DIR")))Sys.getenv("AS_TEST_FIXTURE_DIR") else tempfile("as-pipeline-")
 dir.create(fixture,recursive=TRUE,showWarnings=FALSE)
 dir.create(file.path(fixture,"data","Raw Patient Data"),recursive=TRUE,showWarnings=FALSE)
@@ -148,6 +149,21 @@ check(identical(full[order(full$patient_id),unname(AS_VACCINE_NEED_MAP)],
 reminder_table<-dual$tables[["Reminder by Village"]]
 check(reminder_table$`Children on Reminder/Recall (n)`[reminder_table$`Island/Atoll`=="American Samoa Total"]==10,
   "Reminder table excludes ALLVAX-only children")
+# November exports put the report role before the date. Both role placements
+# must select the same inputs and preserve all vaccination flags/denominators.
+routine_new<-file.path(raw_dir,"RR_ALL_0-7_ROUTINE_112526.xlsx")
+allvax_new<-file.path(raw_dir,"RR_ALL_0-7_ALLVAX_112526.xlsx")
+check(file.rename(routine_path,routine_new) && file.rename(allvax_path,allvax_new),"Rename synthetic reports")
+routine_path<-routine_new; allvax_path<-allvax_new
+before_date<-run_as_analysis(project_dir=fixture,analysis_date=at,verbose=FALSE)
+before_date_full<-readxl::read_excel(before_date$paths[["full"]])
+check(basename(before_date$input_files[["Reminder"]])==basename(routine_path) &&
+  basename(before_date$input_files[["GeographyReminder"]])==basename(allvax_path),
+  "Role-before-date filenames select Routine and ALLVAX independently")
+fields<-c("patient_id","village","onreminder",unname(AS_COVERAGE_MAP),unname(AS_VACCINE_NEED_MAP))
+check(identical(dual_full[order(dual_full$patient_id),fields],
+  before_date_full[order(before_date_full$patient_id),fields]),
+  "Filename order preserves geography, membership, and vaccination status")
 # Missing ALLVAX cities fall back to Routine; conflicting ALLVAX cities remain
 # unresolved. Conflicts in the unused source do not discard ALLVAX residence.
 city_routine<-data.frame(patient_id=c("A","B","C","C"),city=c("TAFUNA","TAFUNA","TAFUNA","AFONO"))
